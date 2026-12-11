@@ -11,6 +11,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once __DIR__ . '/classes/ZeyvroModuleTrait.php';
+require_once __DIR__ . '/classes/ZeyvroPhoneHome.php';
 
 class Zeyvrometacounter extends Module
 {
@@ -28,7 +29,7 @@ class Zeyvrometacounter extends Module
     {
         $this->name = 'zeyvrometacounter';
         $this->tab = 'seo';
-        $this->version = '1.1.7';
+        $this->version = '1.1.8';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.0'];
@@ -143,6 +144,25 @@ class Zeyvrometacounter extends Module
                 3, null, 'zeyvrometacounter', 0, true
             );
         }
+    }
+
+    /**
+     * v1.1.8 — Configure: solo el bloque de aviso de instalación (opt-in RGPD, casilla sin marcar).
+     * El módulo no tenía página de configuración; su función no cambia.
+     */
+    public function getContent()
+    {
+        $phoneHome = new ZeyvroPhoneHome($this, $this->context);
+        $res = $phoneHome->process(true);
+        $output = '';
+        foreach ($res['confirmations'] as $msg) {
+            $output .= $this->displayConfirmation($msg);
+        }
+        foreach ($res['errors'] as $msg) {
+            $output .= $this->displayError($msg);
+        }
+
+        return $output . $phoneHome->render();
     }
 
     /**
