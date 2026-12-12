@@ -29,7 +29,7 @@ class Zeyvrometacounter extends Module
     {
         $this->name = 'zeyvrometacounter';
         $this->tab = 'seo';
-        $this->version = '1.1.10';
+        $this->version = '1.1.11';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.1'];
@@ -49,8 +49,14 @@ class Zeyvrometacounter extends Module
 
     public function install(): bool
     {
-        return parent::install()
+        $ok = parent::install()
             && $this->registerHook('actionAdminControllerSetMedia');
+        if ($ok) {
+            // lista 1 (#670): aviso con dominio y versiones; nunca hace fallar la instalación.
+            (new ZeyvroPhoneHome($this, $this->context))->sendInstallNotice('install');
+        }
+
+        return $ok;
     }
 
     public function uninstall(): bool
