@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.13 - 2026-12-12
+
+### Corregido (ES)
+- Al actualizar desde 1.1.7 o anteriores en PrestaShop 8 con OPcache, el primer clic en «Configurar» daba error 500 («Method of module cannot be found»): esa petición seguía con la clase vieja. Ahora la actualización limpia la caché del módulo, deja la versión hecha y recarga la misma página con la clase nueva.
+- `upgrade/upgrade-1.1.13.php` invalida en OPcache solo los .php del módulo; no migra nada.
+
+### Fixed (EN)
+- Updating from 1.1.7 or older on PrestaShop 8 with OPcache, the first click on «Configure» gave a 500 error («Method of module cannot be found»): that request still had the old class. The update now clears the module cache, completes the version and reloads the same page with the new class.
+- `upgrade/upgrade-1.1.13.php` invalidates in OPcache only the module's .php files; it migrates nothing.
+
 ## 1.1.12 - 2026-12-12
 
 ### Corregido (ES)
