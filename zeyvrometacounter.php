@@ -29,7 +29,7 @@ class Zeyvrometacounter extends Module
     {
         $this->name = 'zeyvrometacounter';
         $this->tab = 'seo';
-        $this->version = '1.1.13';
+        $this->version = '1.2.0';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.1'];
@@ -168,7 +168,8 @@ class Zeyvrometacounter extends Module
             $output .= $this->displayError($msg);
         }
 
-        return $output . $phoneHome->render();
+        // v1.2.0 — panel de publicidad dinamica de Zeyvro (modulo gratis): feed remoto con fallback generico.
+        return $output . $phoneHome->render() . $this->renderZeyvroAds();
     }
 
     /**
