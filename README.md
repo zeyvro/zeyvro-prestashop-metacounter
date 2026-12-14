@@ -141,3 +141,10 @@ Parte del catálogo Zeyvro — plugins y módulos para WordPress y PrestaShop. [
 
 - Los umbrales 60/160 y los colores viven en el JS/CSS, no en `Configuration::` - no son ajustables por el comerciante sin editar ficheros.
 <!-- ZV-FICHA-MEDIDA:FIN -->
+
+<!-- zeyvro-links-2026-12 -->
+## Made by Zeyvro
+
+- Module page, screenshots and documentation: [https://zeyvro.com/en/modules/metacounter/](https://zeyvro.com/en/modules/metacounter/) · Español: [https://zeyvro.com/modulos/metacounter/](https://zeyvro.com/modulos/metacounter/)
+- PrestaShop fixes, audits and paid modules (SEO Redirect 301, Merchandiser, Smart Search): [zeyvro.com](https://zeyvro.com/)
+- Who builds and supports this module: [Alex, Zeyvro](https://zeyvro.com/en/about-alex/) · Support: hola@zeyvro.com
